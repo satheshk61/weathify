@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Weathify | Professional Live Weather Predictor</title>
+    <meta name="description" content="Weathify: Your professional live weather predictor. Get hyper-accurate, real-time forecasts and a 5-day outlook with our advanced dashboard.">
+    <meta name="keywords" content="weathify, live weather, weather predictor, forecast, professional weather, openweathermap">
+    <meta name="author" content="Weathify">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌦️</text></svg>">
+
+    <meta property="og:title" content="Weathify | Professional Live Weather Predictor">
+    <meta property="og:description" content="Weathify: Hyper-accurate, real-time forecasts with an advanced, professional dashboard.">
+    <meta property="og:image" content="https://example.com/social-share-image.jpg">
+    <meta property="og:url" content="https://example.com">
+    <meta property="og:type" content="website">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Weathify | Professional Live Weather Predictor">
+    <meta name="twitter:description" content="Weathify: Hyper-accurate, real-time forecasts with an advanced, professional dashboard.">
+    <meta name="twitter:image" content="https://example.com/social-share-image.jpg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="weather-body" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-gray-800 via-gray-900 to-black text-white transition-all duration-1000 ease-in-out">
+
+    <main class="w-full max-w-5xl mx-auto">
+        <div id="weather-container" class="glass-card p-6 sm:p-8 rounded-3xl">
+            <header class="mb-8 w-full flex items-center gap-4 flex-wrap">
+                <div class="flex items-center gap-2 mr-4">
+                    <svg role="img" aria-label="Weathify Logo" class="w-8 h-8" viewBox="0 0 64 64" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M41.5 13.5A13.5 13.5 0 0 0 21.4 15.5a10.5 10.5 0 0 0-14.9 9 10.5 10.5 0 0 0 10.5 10.5h28a8.5 8.5 0 0 0 .5-17Z"/>
+                        <path d="M47 38.5a8.5 8.5 0 0 0-6.7 13.4 10.5 10.5 0 0 0 13.2-6.4 8.5 8.5 0 0 0-6.5-7Z"/>
+                    </svg>
+                    <h2 class="text-2xl font-bold tracking-wider">Weathify</h2>
+                </div>
+                <input id="cityInput" type="text" placeholder="Search for a city..." class="flex-grow px-5 py-3 rounded-full bg-white/10 text-white placeholder-white/50 focus:outline-none focus:ring-4 focus:ring-white/50 transition duration-300" aria-label="City Name Input">
+                <button id="locationButton" class="bg-blue-500/50 text-white p-3 rounded-full hover:bg-blue-500/80 transition transform hover:scale-110" aria-label="Use Current Location">
+                    <i data-lucide="navigation"></i>
+                </button>
+                <button id="searchButton" class="bg-white text-gray-800 font-bold px-5 py-3 rounded-full hover:bg-opacity-90 transition transform hover:scale-105" aria-label="Search City">Search</button>
+            </header>
+
+            <div id="loader" class="text-center animate-pulse hidden my-10" role="status">
+                <p class="text-xl">Predicting live weather...</p>
+            </div>
+            <div id="error-message" class="text-center bg-red-500/50 p-4 rounded-xl hidden my-10" role="alert">
+            </div>
+            
+            <div id="weather-content" class="content-hidden transition-all duration-700 ease-out">
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                    <figure class="flex flex-col items-center justify-center text-center md:col-span-2">
+                        <div id="weather-icon-container" class="w-40 h-40">
+                        </div>
+                        <figcaption class="w-full">
+                            <h1 class="text-4xl md:text-5xl font-bold mt-4" id="cityName">--</h1>
+                            <p class="text-lg opacity-80" id="date">--</p>
+                            <p class="text-7xl md:text-8xl font-extrabold mt-2" id="temperature">--°</p>
+                            <p class="text-2xl font-medium" id="condition">--</p>
+                            <p class="text-md opacity-80 mt-1" id="feels-like">Feels like --°</p>
+                        </figcaption>
+                    </figure>
+
+                    <section aria-labelledby="details-heading" class="md:col-span-1">
+                        <h2 id="details-heading" class="text-xl font-bold mb-4 text-center md:text-left">Details</h2>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-1 gap-4">
+                            <div class="detail-card stagger-in">
+                               <i data-lucide="droplets" class="w-6 h-6 opacity-70"></i>
+                               <div><p class="text-sm opacity-80">Humidity</p><p class="text-xl font-semibold" id="humidity">--%</p></div>
+                           </div>
+                           <div class="detail-card stagger-in">
+                               <i data-lucide="wind" class="w-6 h-6 opacity-70"></i>
+                               <div><p class="text-sm opacity-80">Wind</p><p class="text-xl font-semibold" id="wind">-- km/h</p></div>
+                           </div>
+                           <div class="detail-card stagger-in">
+                               <i data-lucide="gauge" class="w-6 h-6 opacity-70"></i>
+                               <div><p class="text-sm opacity-80">Pressure</p><p class="text-xl font-semibold" id="pressure">-- hPa</p></div>
+                           </div>
+                           <div class="detail-card stagger-in">
+                               <i data-lucide="sunrise" class="w-6 h-6 opacity-70"></i>
+                               <div><p class="text-sm opacity-80">Sunrise</p><p class="text-xl font-semibold" id="sunrise">--:--</p></div>
+                           </div>
+                            <div class="detail-card stagger-in">
+                               <i data-lucide="sunset" class="w-6 h-6 opacity-70"></i>
+                               <div><p class="text-sm opacity-80">Sunset</p><p class="text-xl font-semibold" id="sunset">--:--</p></div>
+                           </div>
+                           <div class="detail-card stagger-in">
+                                <i data-lucide="eye" class="w-6 h-6 opacity-70"></i>
+                                <div><p class="text-sm opacity-80">Visibility</p><p class="text-xl font-semibold" id="visibility">-- km</p></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <section aria-labelledby="forecast-heading">
+                    <h2 id="forecast-heading" class="text-xl font-bold mb-4">5-Day Prediction</h2>
+                    <div id="forecast-container" class="forecast-container scroll-fade flex overflow-x-auto gap-4 pb-4">
+                        </div>
+                </section>
+            </div>
+        </div>
+        <footer class="text-center text-xs text-white/40 mt-4">
+            <p>Powered by OpenWeatherMap</p>
+        </footer>
+    </main>
+
+    <script src="script.js" defer></script>
+    <script>
+        // Render Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

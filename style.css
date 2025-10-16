@@ -1,0 +1,100 @@
+/* Base font setting */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Glassmorphism Card Effect */
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    perspective: 1000px;
+    transition: transform 0.1s ease;
+}
+
+/* --- VISIBILITY ENHANCEMENTS --- */
+#cityName, #temperature {
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Detail Card Style */
+.detail-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 0.75rem;
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+}
+.detail-card:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-5px) scale(1.03);
+}
+
+/* Scrollbars & Fade Effect */
+.forecast-container::-webkit-scrollbar { height: 6px; }
+.forecast-container::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, 0.3); border-radius: 10px; }
+.forecast-container::-webkit-scrollbar-track { background: transparent; }
+.scroll-fade { -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
+.scroll-fade.at-start { 
+    -webkit-mask-image: linear-gradient(to right, black, black 90%, transparent);
+    mask-image: linear-gradient(to right, black, black 90%, transparent);
+}
+.scroll-fade.at-end { 
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black);
+    mask-image: linear-gradient(to right, transparent, black 10%, black);
+}
+.scroll-fade.no-scroll { -webkit-mask-image: none; mask-image: none; }
+
+/* --- ANIMATIONS --- */
+.content-hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.content-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.weather-icon-float { animation: float 6s ease-in-out infinite; }
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+.stagger-in {
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slide-in 0.5s forwards;
+}
+@keyframes slide-in {
+    to { opacity: 1; transform: translateX(0); }
+}
+.stagger-in:nth-child(1) { animation-delay: 0.1s; }
+.stagger-in:nth-child(2) { animation-delay: 0.2s; }
+.stagger-in:nth-child(3) { animation-delay: 0.3s; }
+.stagger-in:nth-child(4) { animation-delay: 0.4s; }
+.stagger-in:nth-child(5) { animation-delay: 0.5s; }
+.stagger-in:nth-child(6) { animation-delay: 0.6s; }
+
+body::before {
+    content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 10% 20%, rgba(13, 71, 161, 0.2), transparent 50%),
+                radial-gradient(circle at 80% 90%, rgba(136, 14, 79, 0.2), transparent 50%);
+    z-index: -1; animation: aurora 20s ease-in-out infinite; opacity: 0; transition: opacity 1.5s ease-in-out;
+}
+body.aurora-visible::before { opacity: 1; }
+@keyframes aurora {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.2); }
+}
+
+@media (max-width: 768px) {
+    .glass-card { padding: 1.5rem; }
+    #temperature { font-size: clamp(4.5rem, 20vw, 6rem); }
+    #cityName { font-size: clamp(2rem, 10vw, 2.5rem); }
+}
